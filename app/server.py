@@ -13,6 +13,12 @@ from app.extract import read
 WEB = Path(__file__).resolve().parent.parent / "web"
 
 
+def lot_row(lot_id: str) -> dict:
+    product = rules.PRODUCTS[rules.LOTS[lot_id]["product"]]
+    r = rules.build_request(lot_id, purpose="수입검사" if product["imported"] else "품질검사")
+    return {"id": lot_id, "product": product["name"], "purpose": r["purpose"], "tests": sum(t["required"] for t in r["tests"]), "todo": r["todo"]}
+
+
 class Handler(SimpleHTTPRequestHandler):
     def _json(self, code: int, body: dict) -> None:
         raw = json.dumps(body, ensure_ascii=False).encode()
@@ -24,7 +30,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if self.path == "/api/lots":
-            return self._json(200, {"lots": [{"id": k, "product": rules.PRODUCTS[v["product"]]["name"]} for k, v in rules.LOTS.items()], "purposes": rules.PURPOSES})
+            return self._json(200, {"lots": [lot_row(k) for k in rules.LOTS], "purposes": rules.PURPOSES})
         super().do_GET()
 
     def do_POST(self) -> None:

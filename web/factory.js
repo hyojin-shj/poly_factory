@@ -3,11 +3,11 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { EQUIPMENT, DECO, ZONES, ACTORS } from "./plant.js";
+import { EQUIPMENT, DECO, ZONES, ACTORS, VIEWS } from "./plant.js";
 import { findRisks, LOOK_AHEAD } from "./safety.js";
 
 const BIG = 1.25;   // 설비를 조금 크게 그려 귀엽고 잘 보이게
-const COLOR = { ok: "#257de0", warn: "#f2a600", danger: "#d92d3a" };
+const COLOR = { ok: "#4db8ff", warn: "#ffc247", danger: "#ff5964" };
 
 export async function createFactory(box, { onSelect, onRisks }) {
   const scene = new THREE.Scene();
@@ -22,19 +22,19 @@ export async function createFactory(box, { onSelect, onRisks }) {
   controls.maxPolarAngle = 1.35; controls.minDistance = 8; controls.maxDistance = 60;
   controls.target.set(0, 0, 0);
 
-  scene.add(new THREE.HemisphereLight("#ffffff", "#cfc6b8", 2.4));
+  scene.add(new THREE.HemisphereLight("#ffffff", "#51657a", 2.3));
   const sun = new THREE.DirectionalLight("#fff3dd", 2.2);
   sun.position.set(-8, 16, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -15, right: 15, top: 12, bottom: -12 });
+  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
   scene.add(sun);
   const tile = (w, d, color, x, z, y) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), new THREE.MeshLambertMaterial({ color }));
     m.position.set(x, y - 0.15, z); m.receiveShadow = true; scene.add(m); return m;
   };
-  const floors = [tile(25, 13.6, "#fdf6ea", 0, 0, 0), tile(24, 4.2, "#d8f0e6", 0, -4, 0.02), tile(24, 3.2, "#e7e2fa", 0, 4.6, 0.02)];
+  const floors = [tile(21.4, 13.6, "#33485c", 0, 0, 0), tile(20.4, 4.4, "#3f6a70", 0, -4.1, 0.02), tile(20.4, 3.4, "#564f7c", 0, 4.6, 0.02)];
   const pastel = floors.map((f) => f.material.color.clone());
   for (const z of ZONES) {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(z.x2 - z.x1, z.z2 - z.z1), new THREE.MeshBasicMaterial({ color: z.color, transparent: true, opacity: 0.16, depthWrite: false }));
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(z.x2 - z.x1, z.z2 - z.z1), new THREE.MeshBasicMaterial({ color: z.color, transparent: true, opacity: 0.3, depthWrite: false }));
     m.rotation.x = -Math.PI / 2; m.position.set((z.x1 + z.x2) / 2, 0.04, (z.z1 + z.z2) / 2); scene.add(m);
     const l = document.createElement("div"); l.className = "zone"; l.textContent = z.name;
     const o = new CSS2DObject(l); o.position.set((z.x1 + z.x2) / 2, 0.05, z.z2 - 0.25); scene.add(o);
@@ -54,13 +54,17 @@ export async function createFactory(box, { onSelect, onRisks }) {
     g.userData.clips = gltf.animations;
     return g;
   }
-  const names = {};
+  const names = {}, machines = [];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;   // 장식 움직임만 끈다
   const actors = ACTORS.map((a) => ({ ...a, x: a.path[0][0], z: a.path[0][1], vx: 0, vz: 0, leg: 0 }));
   await Promise.all([
     ...EQUIPMENT.map(async (e) => {
       const g = await put(e.model, e.h * BIG); g.position.set(e.at[0], 0.02, e.at[1]); g.userData.id = e.id; statics.push(g);
       const b = document.createElement("button"); b.className = "name"; b.textContent = e.name; b.onclick = () => onSelect(e.id);
       const o = new CSS2DObject(b); o.position.set(0, e.h * BIG + 0.4, 0); g.add(o); names[e.id] = b;
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), new THREE.MeshBasicMaterial({ color: "#3ddc97" }));
+      lamp.position.set(g.userData.size.x / 2 + 0.15, 0.35, g.userData.size.z / 2); g.add(lamp);
+      machines.push({ id: e.id, g, body: g.children[0], lamp, bad: false, phase: machines.length });
     }),
     ...DECO.map(async (d) => { const g = await put(d.model, d.h * BIG); g.position.set(d.at[0], 0.02, d.at[1]); statics.push(g); }),
     ...actors.map(async (a) => {
@@ -77,15 +81,45 @@ export async function createFactory(box, { onSelect, onRisks }) {
     }),
   ]);
 
+  // 바닥을 따라 흐르는 물방울(충전 전)과 수액백(충전 후)
+  const LINE = { z: -2.95, x1: -8.4, fill: 2.2, x2: 8.6 }, GOODS = 18;
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(LINE.x2 - LINE.x1, 0.05, 0.34), new THREE.MeshLambertMaterial({ color: "#1d2c3a" }));
+  rail.position.set((LINE.x1 + LINE.x2) / 2, 0.05, LINE.z); scene.add(rail);
+  const drop = new THREE.SphereGeometry(0.13, 12, 8), bag = new THREE.BoxGeometry(0.3, 0.16, 0.22);
+  const water = new THREE.MeshLambertMaterial({ color: "#6fd3ff", emissive: "#1a6b94" }), pack = new THREE.MeshLambertMaterial({ color: "#eaf7ff", emissive: "#3a5563" });
+  const goods = Array.from({ length: GOODS }, (_, i) => { const m = new THREE.Mesh(drop, water); m.userData.at = i / GOODS; scene.add(m); return m; });
+  const puffs = Array.from({ length: 7 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshLambertMaterial({ color: "#ffffff", transparent: true, depthWrite: false })); m.userData.at = i / 7; scene.add(m); return m; });
+  let clock = 0;
+  function animate(dt) {
+    clock += dt;
+    const stuck = machines.some((m) => m.bad);   // 설비가 이상하면 라인이 선다
+    for (const m of goods) {
+      if (!stuck) m.userData.at = (m.userData.at + dt * 0.045) % 1;
+      const x = LINE.x1 + m.userData.at * (LINE.x2 - LINE.x1), filled = x > LINE.fill;
+      m.geometry = filled ? bag : drop; m.material = filled ? pack : water; m.position.set(x, 0.18, LINE.z);
+    }
+    const st = machines.find((m) => m.id === "steril").g;
+    for (const p of puffs) {
+      const t = (clock * 0.35 + p.userData.at) % 1;
+      p.visible = !still && !stuck; p.position.set(st.position.x + 0.5 + Math.sin(p.userData.at * 20) * 0.2, st.userData.size.y + t * 1.3, st.position.z); p.scale.setScalar(0.4 + t); p.material.opacity = 0.55 * (1 - t);
+    }
+    for (const m of machines) {
+      const wave = still ? 0 : Math.sin(clock * 4 + m.phase);
+      m.g.scale.set(1 - wave * 0.008, 1 + wave * 0.018, 1 - wave * 0.008);
+      m.g.rotation.z = m.bad && !still ? Math.sin(clock * 38) * 0.012 : 0;
+      m.lamp.material.color.set(m.bad ? (Math.sin(clock * 8) > 0 ? "#ff5964" : "#5c1b22") : "#3ddc97");
+    }
+  }
+
   // 안전 보기에서는 설비를 회색으로 눌러 사람과 로봇만 눈에 띄게 한다
-  const clay = new THREE.MeshLambertMaterial({ color: "#c3cbd3" });
+  const clay = new THREE.MeshLambertMaterial({ color: "#5d7185" });
   const originals = new Map();
-  statics.forEach((g) => g.traverse((m) => { if (m.isMesh) originals.set(m, m.material); }));
+  statics.forEach((g) => g.traverse((m) => { if (m.isMesh && !machines.some((k) => k.lamp === m)) originals.set(m, m.material); }));
   let safetyView = false;
   function setSafety(on) {
     safetyView = on;
-    scene.background = new THREE.Color(on ? "#e6eaee" : "#fffaf1");
-    floors.forEach((f, i) => f.material.color.copy(on ? new THREE.Color(i ? "#eef1f4" : "#f7f8fa") : pastel[i]));
+    scene.background = new THREE.Color(on ? "#0b131b" : "#101c27");
+    floors.forEach((f, i) => f.material.color.copy(on ? new THREE.Color(i ? "#223140" : "#1b2834") : pastel[i]));
     originals.forEach((mat, m) => { m.material = on ? clay : mat; });
     actors.forEach((a) => { a.frame.visible = a.trail.visible = on; });
     box.classList.toggle("safety", on);
@@ -100,8 +134,9 @@ export async function createFactory(box, { onSelect, onRisks }) {
     a.vx = dx / d * a.speed; a.vz = dz / d * a.speed;
     a.x += a.vx * dt; a.z += a.vz * dt;
   }
-  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, risks = [];
+  let playing = true, risks = [];
   function step(dt) {
+    animate(dt);
     const robots = actors.filter((a) => a.kind === "robot"), people = actors.filter((a) => a.kind === "person");
     for (const a of actors) {
       const held = a.kind === "robot" && risks.some((r) => r.level === "danger" && r.who.includes(a.id));   // 사람이 가까우면 로봇이 멈춘다
@@ -110,7 +145,6 @@ export async function createFactory(box, { onSelect, onRisks }) {
       a.mixer.update(held ? 0 : dt);
     }
     risks = findRisks(people, robots, ZONES);
-    onRisks(risks);
     for (const a of actors) {
       a.g.position.set(a.x, 0.02, a.z);
       const speed = Math.hypot(a.vx, a.vz);
@@ -124,7 +158,9 @@ export async function createFactory(box, { onSelect, onRisks }) {
       a.trail.position.set(a.x + a.vx * LOOK_AHEAD / 2, 0.06, a.z + a.vz * LOOK_AHEAD / 2);
       a.tag.className = `tag ${level}`;
       a.tag.textContent = `${a.name} · ${a.kind === "robot" ? (a.held ? "멈춤" : "운반 중") : a.suit ? "무균복 입음" : "무균복 없음"}`;
+      a.level = level;
     }
+    onRisks(risks, actors);
   }
 
   const ray = new THREE.Raycaster(), down = new THREE.Vector2();
@@ -137,25 +173,31 @@ export async function createFactory(box, { onSelect, onRisks }) {
     while (o && !o.userData.id) o = o.parent;
     if (o) onSelect(o.userData.id);
   });
+  let view = "all";
   function fit() {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h); labels.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
-    const far = Math.max(26, 44 / camera.aspect);   // 좁은 화면에서도 공장 전체가 보이게
-    camera.position.set(0, far * 0.8, far * 0.62);
+    look(view);
+  }
+  function look(id) {
+    view = id;
+    const v = VIEWS[id], far = v.far || Math.max(21, 42 / camera.aspect);   // 좁은 화면에서도 공장 전체가 보이게
+    controls.target.set(v.at[0], 0, v.at[1]);
+    camera.position.set(v.at[0], far * 0.74, v.at[1] + far * 0.68);
   }
   new ResizeObserver(fit).observe(box); fit();
   let last = performance.now();
   step(0);
   renderer.setAnimationLoop((now) => {
-    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const dt = Math.min(2, (now - last) / 1000); last = now;
     if (!box.clientWidth) return;
-    if (playing) step(dt);
+    for (let t = playing ? dt : 0; t > 0; t -= 0.1) step(Math.min(t, 0.1));   // 화면이 느려도 시간은 제대로 간다
     controls.update(); renderer.render(scene, camera); labels.render(scene, camera);
   });
   return {
-    setSafety, step, actors,
+    setSafety, step, actors, look,
     setPlaying: (on) => { playing = on; }, isPlaying: () => playing,
-    mark: (id, bad, selected) => { if (names[id]) names[id].className = `name${bad ? " bad" : ""}${selected ? " on" : ""}`; },
+    mark: (id, bad, selected) => { const m = machines.find((x) => x.id === id); if (m) m.bad = bad; if (names[id]) names[id].className = `name${bad ? " bad" : ""}${selected ? " on" : ""}`; },
   };
 }

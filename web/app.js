@@ -1,46 +1,58 @@
-import { EQUIPMENT } from "./plant.js";
+import { EQUIPMENT, VIEWS } from "./plant.js";
 
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const LOT_NOW = "SA-1208";   // 지금 만들고 있는 로트 (시연)
 
-// ── 탭 ─────────────────────────────────────────────
-function show(tab) {
-  for (const t of ["live", "form"]) { $(`#${t}`).hidden = t !== tab; $(`#tab-${t}`).setAttribute("aria-selected", t === tab); }
-}
-$("#tab-live").onclick = () => show("live");
-$("#tab-form").onclick = () => show("form");
+// ── 의뢰서 창 ───────────────────────────────────────
+const openForm = () => { if (!$("#form").open) $("#form").showModal(); };
+$("#open-form").onclick = openForm;
+$("#close-form").onclick = () => $("#form").close();
 
 // ── 현장: 설비 값 ───────────────────────────────────
 let factory = null, selected = "steril", broken = false;
 const show1 = (s) => `${(s.now.toFixed(s.high - s.low < 5 ? 2 : 1)).replace(/^-(0\.?0*)$/, "$1")}${s.unit}`;
 const bad = (e) => e.sensor && (e.sensor.now < e.sensor.low || e.sensor.now > e.sensor.high);
-EQUIPMENT.forEach((e) => { if (e.sensor) e.sensor.now = e.sensor.value; });
+EQUIPMENT.forEach((e) => { if (e.sensor) { e.sensor.now = e.sensor.value; e.sensor.past = []; } });
+const MAX = 40;
+// 최근 1분 추이. 흐린 띠가 예시 정상 범위다
+function spark(s) {
+  const pad = (s.high - s.low) * 0.25, lo = Math.min(s.low - pad, ...s.past), hi = Math.max(s.high + pad, ...s.past), y = (v) => 26 - (v - lo) / (hi - lo) * 24;
+  return `<svg viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><rect x="0" width="100" y="${y(s.high)}" height="${y(s.low) - y(s.high)}"/><polyline points="${s.past.map((v, i) => `${100 - (s.past.length - 1 - i) * 100 / (MAX - 1)},${y(v)}`).join(" ")}"/></svg>`;
+}
 function tick() {
   for (const { id, sensor: s } of EQUIPMENT) {
     if (!s) continue;
     const goal = id === "steril" && broken ? 116 : s.value;
-    s.now += (goal - s.now) * 0.3 + (Math.random() - 0.5) * (s.high - s.low) * 0.06;
+    s.now += (goal - s.now) * 0.3 + (Math.random() - 0.5) * (s.high - s.low) * 0.12;
+    s.past.push(s.now); if (s.past.length > MAX) s.past.shift();
   }
   drawEquipment();
 }
+const FLOW = ["water", "weigh", "mix", "filter", "fill", "steril", "inspect"];
 function drawEquipment() {
-  $("#equipment").innerHTML = EQUIPMENT.filter((e) => e.sensor).map((e) => `<li><button data-id="${e.id}" class="${bad(e) ? "bad" : ""}" aria-pressed="${e.id === selected}">
-    <span>${esc(e.name)}</span><b>${esc(show1(e.sensor))}</b><i>${bad(e) ? "⚠ 확인" : "정상"}</i></button></li>`).join("");
+  const measured = EQUIPMENT.filter((e) => e.sensor), wrong = measured.filter(bad);
+  $("#equipment").innerHTML = measured.map((e) => `<li><button data-id="${e.id}" class="${bad(e) ? "bad" : ""}" aria-pressed="${e.id === selected}">
+    <span>${esc(e.name)} <i>${bad(e) ? "⚠ 이상" : "● 정상"}</i></span><b title="${esc(e.sensor.name)}">${esc(show1(e.sensor))}</b>${spark(e.sensor)}</button></li>`).join("");
   const e = EQUIPMENT.find((x) => x.id === selected), s = e.sensor;
   $("#card").innerHTML = `<h3>${esc(e.name)}</h3><p>${esc(e.about)}</p>` + (s ? `<p class="${bad(e) ? "badtext" : ""}">${esc(s.name)} <b>${esc(show1(s))}</b> <small>예시 범위 ${s.low}~${s.high}</small></p>` : "")
     + (bad(e) ? `<p class="badtext">⚠ 범위를 벗어났어요. ${LOT_NOW} 시료를 검사해 보세요.</p>` : "");
+  $("#k-eq").innerHTML = `<b>${measured.length - wrong.length}</b>/${measured.length}`; $("#k-eq").parentElement.classList.toggle("bad", wrong.length > 0);
+  const stop = FLOW.findIndex((id) => bad(EQUIPMENT.find((x) => x.id === id)));
+  $("#flow").innerHTML = FLOW.map((id, i) => `<li class="${i === stop ? "bad" : stop >= 0 ? "wait" : ""}"><b>${i + 1}</b>${esc(EQUIPMENT.find((x) => x.id === id).name)}<small>${i === stop ? "⚠ 멈춤" : stop >= 0 ? "대기" : "가동 중"}</small></li>`).join("");
   EQUIPMENT.forEach((x) => factory?.mark(x.id, bad(x), x.id === selected));
 }
 function select(id) { selected = id; drawEquipment(); }
 // 누르는 도중 목록이 다시 그려져도 선택되도록 pointerdown 과 키보드 click 을 함께 받는다
 for (const type of ["pointerdown", "click"]) $("#equipment").addEventListener(type, (e) => { const b = e.target.closest("button"); if (b) select(b.dataset.id); });
-$("#to-form").onclick = () => { show("form"); build({ lot: LOT_NOW }); };
+$("#to-form").onclick = () => { openForm(); build({ lot: LOT_NOW }); };
 $("#break").onclick = () => { broken = !broken; $("#break").textContent = broken ? "멸균기 고치기" : "멸균기 이상 만들어 보기"; if (broken) select("steril"); };
 
 // ── 현장: 안전 ──────────────────────────────────────
-const log = []; let before = new Set();
-function onRisks(risks) {
+const log = []; let before = new Set(), count = 0, people = "";
+function onRisks(risks, actors) {
+  const now = actors.map((a) => `<li class="${a.level}"><span>${a.kind === "robot" ? "🤖" : "🧑‍🔬"} ${esc(a.name)}</span><small>${a.kind === "robot" ? (a.held ? "멈춤" : "운반 중") : a.suit ? "무균복 입음" : "무균복 없음"}</small><b>${{ ok: "안전", warn: "주의", danger: "위험" }[a.level]}</b></li>`).join("");
+  if (now !== people) $("#people").innerHTML = people = now;
   const keys = new Set(risks.map((r) => r.key));
   const fresh = risks.filter((r) => !before.has(r.key));
   const changed = fresh.length || keys.size !== before.size;
@@ -48,7 +60,8 @@ function onRisks(risks) {
   if (!changed && $("#risk").dataset.ready) return;
   $("#risk").dataset.ready = "1";
   for (const r of fresh) log.unshift({ ...r, at: new Date().toLocaleTimeString("ko-KR", { hour12: false }) });
-  log.length = Math.min(log.length, 5);
+  count += fresh.length; $("#k-risk").innerHTML = `<b>${count}</b>건`;
+  log.length = Math.min(log.length, 8);
   const top = risks.find((r) => r.level === "danger") ?? risks[0];
   $("#risk").className = `risk ${top?.level ?? "ok"}`;
   $("#risk").textContent = top ? `${top.level === "danger" ? "⛔ 위험" : "⚠ 주의"} · ${top.text}` : "✅ 지금은 모두 안전해요";
@@ -59,6 +72,10 @@ $("#safety").onclick = () => {
   $("#safety").setAttribute("aria-pressed", on); factory?.setSafety(on);
 };
 const playLabel = () => { $("#play").textContent = factory.isPlaying() ? "⏸ 멈추기" : "▶ 움직이기"; };
+$("#views").innerHTML = Object.entries(VIEWS).map(([id, v]) => `<button data-view="${id}">${v.name}</button>`).join("");
+$("#views").onclick = (e) => { const b = e.target.closest("button"); if (b) factory?.look(b.dataset.view); };
+const time = () => { $("#clock").textContent = new Date().toLocaleString("ko-KR", { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }); };
+time(); setInterval(time, 1000);
 $("#play").onclick = () => { if (factory) { factory.setPlaying(!factory.isPlaying()); playLabel(); } };
 
 // ── 검사 맡기기 ─────────────────────────────────────
@@ -110,14 +127,18 @@ const chosen = () => [...document.querySelectorAll("#tests input:checked")].map(
 const rebuild = () => build({ lot: $("#lot").value, tests: chosen(), purpose: $("#purpose").value, copies: Number($("#copies").value) });
 $("#tests").onchange = (e) => { if (chosen().length) rebuild(); else { e.target.checked = true; $("#answer").textContent = "검사는 하나 이상 골라 주세요"; } };
 $("#purpose").onchange = $("#copies").onchange = () => current && rebuild();
-$("#lot").onchange = () => build({ lot: $("#lot").value });
+$("#lot").onchange = () => build({ lot: $("#lot").value, purpose: meta.lots.find((l) => l.id === $("#lot").value).purpose });
 $("#all").onclick = () => build({ lot: current.lot, purpose: current.purpose, copies: current.copies });
 $("#print").onclick = () => print();
 
 const meta = await (await fetch("/api/lots")).json();
 $("#lot").innerHTML = `<option value="" disabled selected>고르기</option>` + meta.lots.map((l) => `<option value="${esc(l.id)}">${esc(l.id)} · ${esc(l.product)}</option>`).join("");
 $("#purpose").innerHTML = meta.purposes.map((p) => `<option>${esc(p)}</option>`).join("");
-drawEquipment(); setInterval(tick, 1500);
+$("#k-lot").innerHTML = `<b>${meta.lots.filter((l) => !l.todo.length).length}</b>/${meta.lots.length}`;
+$("#lots").innerHTML = meta.lots.map((l) => `<tr><th scope="row">${esc(l.id)}</th><td>${esc(l.product)}</td><td>${l.tests}개</td><td class="${l.todo.length ? "warntext" : "oktext"}">${l.todo.length ? `⚠ ${esc(l.todo[0])}` : "✅ 준비됨"}</td><td><button data-lot="${esc(l.id)}">의뢰서</button></td></tr>`).join("");
+$("#lots").onclick = (e) => { const b = e.target.closest("button"); if (b) { openForm(); build({ lot: b.dataset.lot, purpose: meta.lots.find((l) => l.id === b.dataset.lot).purpose }); } };
+for (let i = 0; i < MAX; i++) tick();
+setInterval(tick, 1500);
 try {
   const { createFactory } = await import("./factory.js");
   factory = await createFactory($("#scene"), { onSelect: select, onRisks });
@@ -125,5 +146,5 @@ try {
   $("#loading").remove(); playLabel(); drawEquipment();
 } catch (err) {
   console.error(err);
-  $("#loading").textContent = "3D 화면을 열지 못했어요. 오른쪽 설비 목록은 그대로 쓸 수 있어요.";
+  $("#loading").textContent = "3D 화면을 열지 못했어요. 양쪽 목록은 그대로 쓸 수 있어요.";
 }

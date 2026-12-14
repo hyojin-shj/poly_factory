@@ -9,25 +9,30 @@
 </head>
 <body>
 <header>
-  <h1>💧 폴리 팩토리 <small>수액공장 도우미</small></h1>
-  <nav role="tablist"><button id="tab-live" role="tab" aria-selected="true" aria-controls="live">🏭 현장 보기</button><button id="tab-form" role="tab" aria-selected="false" aria-controls="form">🧪 검사 맡기기</button></nav>
+  <h1>💧 폴리 팩토리 <small>수액공장 통합 관제</small></h1>
+  <dl><div><dt>설비 정상</dt><dd id="k-eq">-</dd></div><div><dt>안전 알림</dt><dd id="k-risk"><b>0</b>건</dd></div><div><dt>검사 준비</dt><dd id="k-lot">-</dd></div></dl>
+  <time id="clock"></time>
+  <button id="open-form" class="main">🧪 검사 맡기기</button>
 </header>
 <main>
-  <section id="live" role="tabpanel" aria-labelledby="tab-live">
-    <div class="stage">
-      <div id="scene"><p id="loading">공장을 짓고 있어요…</p></div>
-      <div class="tools"><button id="safety" aria-pressed="false">👀 안전 보기</button><button id="play">⏸ 멈추기</button></div>
-      <p class="note">시연용 가상 현장이에요. 실제 카메라나 센서와 연결되어 있지 않아요.</p>
-    </div>
-    <aside>
-      <div id="risk" class="risk ok" role="status">현장을 살펴보는 중…</div>
-      <div id="card" class="card"></div>
-      <div class="row"><button id="to-form" class="main">🧪 지금 로트 검사 맡기기</button><button id="break">멸균기 이상 만들어 보기</button></div>
-      <h2>설비 값</h2><ul id="equipment"></ul>
-      <h2>안전 알림</h2><ul id="log"><li>아직 없어요</li></ul>
-    </aside>
+  <section class="panel eq"><h2>설비 값 <small>최근 1분 · 띠는 예시 정상 범위</small></h2><ul id="equipment"></ul></section>
+  <section class="stage" aria-label="3D 현장">
+    <div id="scene"><p id="loading">공장을 짓고 있어요…</p></div>
+    <div class="tools"><button id="safety" aria-pressed="false">👀 안전 보기</button><button id="play">⏸ 멈추기</button><span id="views"></span></div>
+    <p class="note">● 시연용 가상 현장 · 실제 카메라나 센서와 연결되어 있지 않아요</p>
   </section>
-  <section id="form" role="tabpanel" aria-labelledby="tab-form" hidden>
+  <section class="panel side">
+    <h2>지금 안전</h2><div id="risk" class="risk ok" role="status">현장을 살펴보는 중…</div>
+    <ul id="people"></ul>
+    <h2>고른 설비</h2><div id="card"></div>
+    <div class="row"><button id="to-form" class="main">🧪 지금 로트 검사</button><button id="break">멸균기 이상 만들어 보기</button></div>
+    <h2>안전 알림 기록</h2><ul id="log"><li>아직 없어요</li></ul>
+  </section>
+  <div class="low"><section class="panel line"><h2>공정 흐름 <small>지금 로트 SA-1208</small></h2><ol id="flow"></ol></section>
+  <section class="panel wait"><h2>검사 맡길 로트</h2><div class="scroll"><table><tbody id="lots"></tbody></table></div></section></div>
+</main>
+<dialog id="form" aria-label="검사 맡기기">
+  <div class="bar"><h2>🧪 검사 맡기기</h2><button id="close-form">닫기 ✕</button></div>
     <div class="left">
       <form id="say" class="card"><label for="text"><b>어떤 검사를 맡길까요?</b> 편하게 말해 주세요.</label>
         <textarea id="text" rows="2" maxlength="1000" required placeholder="예: SA-1201 무균이랑 엔도톡신 검사 맡겨줘. 성적서 2부"></textarea>
@@ -44,8 +49,7 @@
       </div>
       <div class="right"><button id="print" class="main">🖨 인쇄 / PDF 저장</button><article id="paper"></article></div>
     </div>
-  </section>
-</main>
+</dialog>
 <script type="module" src="app.js"></script>
 </body>
 </html>
