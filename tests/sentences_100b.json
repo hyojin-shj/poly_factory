@@ -1,0 +1,1107 @@
+[
+ {
+  "text": "VI-1103 수입검사로 불용성미립자시험이랑 함량시험 의뢰드립니다.",
+  "lot": "VI-1103",
+  "tests": [
+   "particle",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "SA-1201 함량시험만 빼고 나머지 검사 전부 해줘. 성적서는 2부.",
+  "lot": "SA-1201",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "GL-1205 검사명령검사로 함량시험 부탁드려요~ 성적서 3부요!",
+  "lot": "GL-1205",
+  "tests": [
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "검사명령검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1201 로트 불용성이물시험이랑 실용량시험, 함량시험 의뢰합니다. 성적서는 2부 부탁드려요.",
+  "lot": "SA-1201",
+  "tests": [
+   "foreign",
+   "volume",
+   "assay"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1208 로트요, 필요한 검사는 전부 진행해 주세요. 균이 있는지 보는 거, 열나게 하는 세균 독소, 눈에 보이는 이물, 눈에 안 보이는 작은 알갱이 수, 실제 담긴 양, 유효성분 양 전부요.",
+  "lot": "SA-1208",
+  "tests": [],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1201 로트가 이번에 들어와서 일정이 빠듯한데, 필요한 검사는 전부 진행해 주시고 성적서는 3부 부탁드립니다. 앞으로 후속 작업이 있어서 빨리 챙겨봐야 해서요.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "SA-1201 로트의 필요한 검사 전부 의뢰드립니다. 성적서는 5부 부탁드립니다.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "SA-1201 엔도톡신시험만 빼고 나머지 전부 해줘. 검사명령검사고 성적서 3부.",
+  "lot": "SA-1201",
+  "tests": [
+   "sterility",
+   "foreign",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "검사명령검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "SA-1208 무균시험만 빼고 나머지 전부 부탁해요~ 성적서 2부요",
+  "lot": "SA-1208",
+  "tests": [
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1201 로트 실용량시험만 뺴고 나머지 전부 의뢰할께요. 성적서는 3 부 부탁드립니다.",
+  "lot": "SA-1201",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1208 로트에 균이 있는지 보는 검사 부탁드립니다. 성적서는 2부 주세요.",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1201 로트인데요, 지난번 논의 때문에 급하게 확인이 필요해서 눈에 보이는 이물 검사랑 실제 담긴 양 검사를 의뢰합니다. 성적서는 5부 준비해 주시면 감사하겠습니다.",
+  "lot": "SA-1201",
+  "tests": [
+   "foreign",
+   "volume"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "SA-1208 로트의 무균시험, 불용성미립자시험, 함량시험을 의뢰드립니다.",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility",
+   "particle",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "VI-1103 수입검사야. 불용성미립자시험이랑 실용량시험 해줘. 성적서 3부.",
+  "lot": "VI-1103",
+  "tests": [
+   "particle",
+   "volume"
+  ],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "GL-1205 무균시험, 불용성이물시험, 실용량시험 부탁해요! 성적서는 5부요~",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "foreign",
+   "volume"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "VI-1103 수입검사 입니다. 불용성미립자시험 실용량시험 함량시험 의뢰하구요 성적서는 5부 부탁드립니다.",
+  "lot": "VI-1103",
+  "tests": [
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 5,
+  "purpose": "수입검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1201 로트, 균이 있는지 보는 것부터 열나게 하는 세균 독소, 눈에 보이는 이물, 눈에 안 보이는 작은 알갱이 수, 실제 담긴 양, 유효성분 양까지 필요한 검사 전부 해주세요. 성적서는 3부요.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "VI-1103 로트가 수입검사 대상이라 입고 전에 확인해야 하는데, 불용성미립자시험을 의뢰드립니다. 성적서는 5부 준비 부탁드립니다.",
+  "lot": "VI-1103",
+  "tests": [
+   "particle"
+  ],
+  "copies": 5,
+  "purpose": "수입검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "GL-1205 로트의 필요한 검사 전부 의뢰드립니다.",
+  "lot": "GL-1205",
+  "tests": [],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "VI-1103 수입검사로 실용량시험 해줘.",
+  "lot": "VI-1103",
+  "tests": [
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "GL-1205 실용량시험이랑 함량시험 맡길게요~",
+  "lot": "GL-1205",
+  "tests": [
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1208 로트 불용성이물시험이랑 불용성미립자시험, 실용량시험 의뢰합니다. 성적서는 5부 부탁드려요",
+  "lot": "SA-1208",
+  "tests": [
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1201 로트에서 눈에 보이는 이물이 있는지 보는 검사 해주세요. 성적서는 3부 필요합니다.",
+  "lot": "SA-1201",
+  "tests": [
+   "foreign"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "이번에 VI-1103 로트가 들어와서 수입검사를 진행해야 하는데, 눈에 안 보이는 작은 알갱이 수를 보는 검사랑 실제 담긴 양 검사, 그리고 유효성분 양 검사까지 불용성미립자시험, 실용량시험, 함량시험 세 가지를 맡기려고 합니다. 확인 부탁드립니다.",
+  "lot": "VI-1103",
+  "tests": [
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "VI-1103 로트 수입검사로 무균시험과 불용성미립자시험을 의뢰드립니다. 잘 부탁드립니다.",
+  "lot": "VI-1103",
+  "tests": [
+   "sterility",
+   "particle"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "GL-1205 실용량시험 해줘.",
+  "lot": "GL-1205",
+  "tests": [
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "SA-1208 로트 불용성이물시험만 빼고 나머지 검사 전부 부탁해요!",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1201 로트 필요한검사 전부 해주세요. 성적서는 3부 주시면 되요.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1208 로트요, 유효성분 양을 보는 검사만 빼고 나머지 검사는 전부 해주세요. 성적서는 3부 부탁드립니다.",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1201 로트 시료를 오늘 막 받아서 어떤 검사를 따로 고르기보다는 이 로트에 필요한 검사는 전부 진행해 주셨으면 합니다. 잘 부탁드립니다.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "VI-1103 로트 수입검사를 위해 불용성이물시험과 실용량시험을 의뢰드립니다. 성적서는 2부 부탁드립니다.",
+  "lot": "VI-1103",
+  "tests": [
+   "foreign",
+   "volume"
+  ],
+  "copies": 2,
+  "purpose": "수입검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "SA-1201 함량시험 해줘.",
+  "lot": "SA-1201",
+  "tests": [
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "VI-1103 수입검사요! 무균시험, 불용성이물시험, 실용량시험 맡길게요~",
+  "lot": "VI-1103",
+  "tests": [
+   "sterility",
+   "foreign",
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "GL-1205 로트 엔도톡신시험이랑 불용성이물시험 , 불용성미립자시험 부탁드려요. 성적서 3부 주세요.",
+  "lot": "GL-1205",
+  "tests": [
+   "endotoxin",
+   "foreign",
+   "particle"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "VI-1103 로트 수입검사로 유효성분 양을 보는 검사 부탁드립니다. 성적서는 3부 주세요.",
+  "lot": "VI-1103",
+  "tests": [
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1208 로트 때문에 일정이 좀 촉박해서 검사를 하나하나 고르지 않고 이 로트에 필요한 검사는 전부 진행해 주시면 좋겠습니다. 성적서는 5부 부탁드립니다.",
+  "lot": "SA-1208",
+  "tests": [],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "GL-1205 로트 필요한 검사 전부 의뢰드립니다. 성적서는 3부 부탁드립니다.",
+  "lot": "GL-1205",
+  "tests": [],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "SA-1208 불용성이물시험 해줘. 성적서 2부.",
+  "lot": "SA-1208",
+  "tests": [
+   "foreign"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "GL-1205 불용성미립자시험 맡길게요! 성적서는 2부요~",
+  "lot": "GL-1205",
+  "tests": [
+   "particle"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "GL-1205 로트 균이 있는지 보는 무균시험이랑 실용량시험 부탁드립니다. 성적서는 5부 주세요.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "volume"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1208 로트는 균이 있는지, 열나게 하는 세균 독소, 눈에 보이는 이물, 눈에 안 보이는 작은 알갱이 수, 실제 담긴 양, 유효성분 양까지 필요한 검사를 전부 봐주시고 성적서는 3부 부탁드립니다.",
+  "lot": "SA-1208",
+  "tests": [],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "이번에 들어온 VI-1103 로트가 수입검사 대상이라 시료를 올리는데, 일정이 빠듯해서 미리 말씀드립니다. 필요한 검사는 전부 진행해 주시고 성적서는 3부 내주세요.",
+  "lot": "VI-1103",
+  "tests": [],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "SA-1208 로트는 무균시험만 제외하고 나머지 검사를 전부 진행해 주시기 바랍니다. 성적서는 2부 부탁드립니다.",
+  "lot": "SA-1208",
+  "tests": [
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "VI-1103 수입검사용이야. 불용성이물시험 해줘.",
+  "lot": "VI-1103",
+  "tests": [
+   "foreign"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "GL-1205 로트 실용량시험만 빼고 나머지 검사 전부 돌려주세요~",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1201 로트 필요한 검사 전부 진행해주세요. 성적서는 5부 필요 합니다.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "GL-1205 로트는 눈에 안 보이는 작은 알갱이 수를 보는 검사를 부탁드립니다.",
+  "lot": "GL-1205",
+  "tests": [
+   "particle"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1201 로트 건인데, 이전 검토 때 다른 항목들은 모두 확인이 필요하다고 정리돼서 이번에 올립니다. 불용성미립자시험만 빼고 나머지 검사는 전부 진행해 주세요.",
+  "lot": "SA-1201",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "GL-1205 로트는 검사명령검사로 접수하며, 엔도톡신시험만 제외하고 나머지 검사를 전부 진행해 주시기 바랍니다.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "foreign",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "검사명령검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "GL-1205 불용성미립자시험만 빼고 나머지 전부 해줘.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "VI-1103 수입검사용 함량시험 부탁해요~",
+  "lot": "VI-1103",
+  "tests": [
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1208 검사명령 검사 로트인데요 실용량 시험 부탁 드립니다.",
+  "lot": "SA-1208",
+  "tests": [
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "검사명령검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1201 로트는 열나게 하는 세균 독소, 눈에 안 보이는 작은 알갱이 수, 실제 담긴 양을 검사해 주시고 성적서는 3부 부탁드립니다.",
+  "lot": "SA-1201",
+  "tests": [
+   "endotoxin",
+   "particle",
+   "volume"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1201 로트 시료를 오늘 제출하려고 하는데, 보고용으로 여러 곳에 나눠야 해서 필요한 검사는 전부 진행해 주시고 성적서는 2부 부탁드립니다.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "SA-1208 로트는 검사명령검사로 접수합니다. 필요한 검사를 전부 진행해 주시기 바랍니다.",
+  "lot": "SA-1208",
+  "tests": [],
+  "copies": 1,
+  "purpose": "검사명령검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "SA-1201 불용성이물시험 해줘.",
+  "lot": "SA-1201",
+  "tests": [
+   "foreign"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "SA-1208 무균시험 부탁해요! 성적서는 2부 주세요~",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "GL-1205 로트 실용량시험만 빼고 나머지 전부 해주세요. 성적서는 3부 입니다.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "SA-1208 로트는 균이 있는지, 열나게 하는 세균 독소, 눈에 보이는 이물을 검사해 주세요.",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "GL-1205 로트 함량시험을 의뢰드립니다. 담당 부서 쪽에서 결과를 나눠 봐야 해서 성적서는 5부 부탁드립니다.",
+  "lot": "GL-1205",
+  "tests": [
+   "assay"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "GL-1205 로트 시료 검사 부탁드립니다. 함량시험만 빼고 나머지 검사는 전부 진행해 주세요.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "GL-1205 필요한 검사 전부 해줘. 성적서는 3부.",
+  "lot": "GL-1205",
+  "tests": [],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "SA-1208 필요한 검사 전부 돌려주세요~ 성적서는 5부요!",
+  "lot": "SA-1208",
+  "tests": [],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1201 무균시험 의뢰할께요. 성적서는 3부 부탁 드립니다.",
+  "lot": "SA-1201",
+  "tests": [
+   "sterility"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "GL-1205 시료인데요, 유효성분 양 재는 검사만 빼고 나머지는 전부 해주세요. 성적서는 3부 필요합니다.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "SA-1201 로트가 얼마 전 생산이 끝나서 출하 전에 확인할 게 남아 있는데요, 일정이 빠듯해서 먼저 의뢰드립니다. 필요한 검사는 전부 진행해 주시면 감사하겠습니다.",
+  "lot": "SA-1201",
+  "tests": [],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "SA-1208 로트에 대해 필요한 검사를 전부 진행해 주시기 바랍니다.",
+  "lot": "SA-1208",
+  "tests": [],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "GL-1205 무균시험 해줘. 성적서 3부.",
+  "lot": "GL-1205",
+  "tests": [
+   "sterility"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "GL-1205 엔도톡신시험이랑 함량시험 맡길게요~",
+  "lot": "GL-1205",
+  "tests": [
+   "endotoxin",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "SA-1208 시료요, 실제 담긴 양 재는 검사만 빼고 나머지 전부 부탁드려요.",
+  "lot": "SA-1208",
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "가상 비타민 근육주사 2mL (수입) 수입검사로 의뢰합니다. 필요한 검사는 전부 해주시고 성적서는 2부 주세요.",
+  "lot": null,
+  "tests": [],
+  "copies": 2,
+  "purpose": "수입검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "이번에 들어온 가상 비타민 근육주사 2mL (수입) 제품이 수입검사 대상이라 의뢰드립니다. 여러 사정으로 일단 눈에 안 보이는 작은 알갱이 수를 확인하는 불용성미립자시험을 먼저 진행해 주셨으면 합니다.",
+  "lot": null,
+  "tests": [
+   "particle"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "가상 포도당·염화나트륨 수액 1000mL 엔도톡신시험을 의뢰드립니다. 성적서는 5부 부탁드립니다.",
+  "lot": null,
+  "tests": [
+   "endotoxin"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "가상 포도당·염화나트륨 수액 1000mL 엔도톡신시험이랑 불용성이물시험 해줘. 성적서 3부.",
+  "lot": null,
+  "tests": [
+   "endotoxin",
+   "foreign"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "가상 비타민 근육주사 2mL (수입) 수입검사 건이에요~ 무균시험, 불용성미립자시험, 함량시험 해주세요. 성적서는 5부요!",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "particle",
+   "assay"
+  ],
+  "copies": 5,
+  "purpose": "수입검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "가상 생리식염 수액 500mL 검사명령검사 입니다. 필요한검사 전부 해주세요.",
+  "lot": null,
+  "tests": [],
+  "copies": 1,
+  "purpose": "검사명령검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "가상 생리식염 수액 500mL 건입니다. 열나게 하는 세균 독소 보는 검사만 빼고 나머지는 전부 해주세요. 성적서는 5부 부탁드려요.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "foreign",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "가상 생리식염 수액 500mL 시료를 이번에 다시 정리하다 보니 몇 가지 검사를 한꺼번에 맡기게 됐는데요, 실용량시험만 빼고 나머지는 전부 진행해 주세요. 성적서는 3부 필요합니다.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "가상 비타민 근육주사 2mL (수입) 수입검사로 무균시험과 실용량시험을 의뢰드립니다. 성적서는 3부 부탁드립니다.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "volume"
+  ],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "가상 비타민 근육주사 2mL (수입) 수입검사야. 무균시험이랑 실용량시험 해줘.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "짧은 반말"
+ },
+ {
+  "text": "가상 포도당·염화나트륨 수액 1000mL 검사 맡길게요~ 불용성미립자시험만 빼고 나머지 전부 해주세요!",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "메신저 말투"
+ },
+ {
+  "text": "가상 비타민 근육주사 2mL(수입) 수입검사로 불용성이물시험 의뢰합니다. 성적서는 3부 부탁드려요.",
+  "lot": null,
+  "tests": [
+   "foreign"
+  ],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게"
+ },
+ {
+  "text": "가상 포도당·염화나트륨 수액 1000mL인데요, 눈에 보이는 이물 보는 검사랑 눈에 안 보이는 작은 알갱이 수 세는 검사 두 가지 해주시고 성적서는 5부 주세요.",
+  "lot": null,
+  "tests": [
+   "foreign",
+   "particle"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서"
+ },
+ {
+  "text": "이번에 가상 생리식염 수액 500mL 검사를 맡기려고 하는데, 일정이 좀 빠듯해서 미리 말씀드려요. 실제 담긴 양 보는 실용량시험만 빼고 나머지 검사는 전부 진행해 주세요.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게"
+ },
+ {
+  "text": "가상 생리식염 수액 500mL 검사를 의뢰드립니다. 불용성미립자시험을 제외한 나머지 검사는 모두 진행해 주시기 바랍니다.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "volume",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말"
+ },
+ {
+  "text": "GL-4620 함량시험만 빼고 나머지 다 해줘.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "짧은 반말",
+  "fake_lot": "GL-4620"
+ },
+ {
+  "text": "SA-6631 무균시험이랑 불용성이물시험, 불용성미립자시험 부탁해요! 성적서는 5부요~",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "foreign",
+   "particle"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "메신저 말투",
+  "fake_lot": "SA-6631"
+ },
+ {
+  "text": "VI-4930 검사명령검사로 잡혀있어서 필요한 검사 전부 의뢰합니다. 성적서는 5부 부탁드려영.",
+  "lot": null,
+  "tests": [],
+  "copies": 5,
+  "purpose": "검사명령검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게",
+  "fake_lot": "VI-4930"
+ },
+ {
+  "text": "VI-8080 수입검사 건인데, 균이 있는지 보는 검사, 눈에 안 보이는 작은 알갱이 수 세는 검사, 실제 담긴 양 보는 검사 해주세요. 성적서는 5부 주세요.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "particle",
+   "volume"
+  ],
+  "copies": 5,
+  "purpose": "수입검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서",
+  "fake_lot": "VI-8080"
+ },
+ {
+  "text": "GL-9211 시료를 어제 입고받았는데 이것저것 확인할 게 많아서 그냥 필요한 검사 전부 맡기려고 합니다. 성적서는 2부 부탁드립니다.",
+  "lot": null,
+  "tests": [],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게",
+  "fake_lot": "GL-9211"
+ },
+ {
+  "text": "VI-5413 수입검사로 무균시험과 불용성미립자시험을 의뢰드립니다. 성적서는 3부 부탁드립니다.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "particle"
+  ],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "공손한 존댓말",
+  "fake_lot": "VI-5413"
+ },
+ {
+  "text": "VI-6049 불용성미립자시험 해줘.",
+  "lot": null,
+  "tests": [
+   "particle"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "짧은 반말",
+  "fake_lot": "VI-6049"
+ },
+ {
+  "text": "GL-4251 수입검사로 불용성미립자시험 부탁해요~",
+  "lot": null,
+  "tests": [
+   "particle"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "메신저 말투",
+  "fake_lot": "GL-4251"
+ },
+ {
+  "text": "VI-9500 수입검사 의뢰요. 불용성이물시험 하고 불용성미립자시험, 실용량 시험 해주세요.",
+  "lot": null,
+  "tests": [
+   "foreign",
+   "particle",
+   "volume"
+  ],
+  "copies": 1,
+  "purpose": "수입검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게",
+  "fake_lot": "VI-9500"
+ },
+ {
+  "text": "VI-9902 수입검사인데요, 눈에 보이는 이물 검사랑 눈에 안 보이는 작은 알갱이 수 검사, 그리고 유효성분 양 보는 검사 해주세요. 성적서는 3부요.",
+  "lot": null,
+  "tests": [
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 3,
+  "purpose": "수입검사",
+  "style": "검사 이름 대신 무엇을 보는 검사인지 풀어서",
+  "fake_lot": "VI-9902"
+ },
+ {
+  "text": "SA-8462 건은 며칠 전에 시료가 들어와서 이제야 의뢰하는데요, 필요한 검사 전부 진행해 주시고 성적서는 2부 부탁드립니다.",
+  "lot": null,
+  "tests": [],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "앞뒤 사정을 덧붙여 길게",
+  "fake_lot": "SA-8462"
+ },
+ {
+  "text": "GL-8151 불용성이물시험과 함량시험을 의뢰드립니다. 잘 부탁드립니다.",
+  "lot": null,
+  "tests": [
+   "foreign",
+   "assay"
+  ],
+  "copies": 1,
+  "purpose": "품질검사",
+  "style": "공손한 존댓말",
+  "fake_lot": "GL-8151"
+ },
+ {
+  "text": "SA-9341 무균시험, 불용성미립자시험, 실용량시험 해줘. 성적서 2부.",
+  "lot": null,
+  "tests": [
+   "sterility",
+   "particle",
+   "volume"
+  ],
+  "copies": 2,
+  "purpose": "품질검사",
+  "style": "짧은 반말",
+  "fake_lot": "SA-9341"
+ },
+ {
+  "text": "GL-7042 무균시험만 빼고 나머지 전부 해주세요~ 성적서는 5부요!",
+  "lot": null,
+  "tests": [
+   "endotoxin",
+   "foreign",
+   "particle",
+   "volume",
+   "assay"
+  ],
+  "copies": 5,
+  "purpose": "품질검사",
+  "style": "메신저 말투",
+  "fake_lot": "GL-7042"
+ },
+ {
+  "text": "SA-3404 수입검사로 불용성이물시험, 불용성 미립자시험, 함량시험 부탁드려요. 성적서는 5부 주세용.",
+  "lot": null,
+  "tests": [
+   "foreign",
+   "particle",
+   "assay"
+  ],
+  "copies": 5,
+  "purpose": "수입검사",
+  "style": "오타나 띄어쓰기 실수가 조금 있게",
+  "fake_lot": "SA-3404"
+ }
+]

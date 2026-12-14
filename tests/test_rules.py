@@ -59,7 +59,7 @@ class Reading(unittest.TestCase):
     def test_rules_never_finish_a_sentence_wrongly(self):
         from tests.eval_reading import run
         with mock.patch("builtins.print"), mock.patch.dict(os.environ, {"USE_AI": "0"}):
-            self.assertEqual(run("sentences.json") + run("sentences_new.json"), [])
+            self.assertEqual([w for f in ("sentences.json", "sentences_new.json", "sentences_100.json", "sentences_100b.json") for w in run(f)], [])
 
     def test_ai_only_for_unknown_words_and_once(self):
         answer = {"lot": "SA-1201", "tests": ["endotoxin"], "purpose": None, "copies": None, "tokens": [10, 5]}

@@ -33,12 +33,14 @@ LOT = r"[A-Z]{2}-\d{4}"
 KNOWN = "|".join(sorted([w for ws in WORDS.values() for w in ws] + [a for p in PRODUCTS.values() for a in p["aliases"]] + """
 불용성 시험 검사 품질 수입 검사명령 의뢰 성적서 수액 주사제 주사 로트 필요한 필요해요 전부 모두 다
 맡겨야 맡겨줘 맡겨 맡길게요 맡기 부탁 드려요 드립니다 합니다 해주세요 해줘 하는데 주세요 봐주세요 봐줘 줘 요
-이랑 하고 랑 와 과 을 를 은 는 이 가 만 도 의""".split(), key=len, reverse=True))
+진행 돌려 요청 발급 준비 필요 필요합니다 해 할게요 할께요 하려고 합니다만 바랍니다 주시기 주시고 주시면 감사하겠습니다 싶습니다 싶고 싶어요 맡기고
+시료 제품 가상 염화나트륨 이번에 그리고 같이 함께 좀 건 용 빠짐없이 입니다 인데요 인데 이에요 예요 이요 야 드리며 드리고
+이랑 하고 랑 와 과 을 를 은 는 이 가 만 도 의 로 으로 에 에서""".split(), key=len, reverse=True))
 
 
 def unknown_words(text: str) -> list[str]:
     """규칙이 뜻을 모르는 낱말. 하나라도 있으면 규칙의 답을 믿지 않는다."""
-    rest = re.sub(r"\d{1,2}\s*부(?!탁)", " ", re.sub(LOT, " ", text.upper()))
+    rest = re.sub(r"\d{1,2}\s*부(?!탁)|(?<=수액 )\d+ML", " ", re.sub(LOT, " ", text.upper()))
     left = [w for w in re.findall(r"[^\W_]+", rest) if not re.fullmatch(f"(?:{KNOWN})+", w)]
     if re.search("전부|모두", text) and any(w in text for ws in WORDS.values() for w in ws):
         left.append("전부")   # "무균이랑 전부"는 하나인지 전부인지 알 수 없다
