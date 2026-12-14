@@ -1,0 +1,15 @@
+{
+  "note": "회사, 제품, 로트, 주소는 모두 지어낸 예시다.",
+  "company": {"name": "가상제약 주식회사 (대표 김가상)", "address": "가상시 예시구 샘플로 1", "phone": "000-0000-0000"},
+  "products": {
+    "SALINE500": {"name": "가상 생리식염 수액 500mL", "aliases": ["생리식염", "식염수", "식염"], "volume_ml": 500, "ingredients": ["염화나트륨"], "route": "정맥", "imported": false, "maker": "가상제약 주식회사 (대표 김가상)", "maker_address": "가상시 예시구 샘플로 1", "origin": "대한민국 가상시", "method": "원료 칭량 → 조제 → 여과 → 충전·밀봉 → 고압증기멸균"},
+    "GLUCOSE1000": {"name": "가상 포도당·염화나트륨 수액 1000mL", "aliases": ["포도당"], "volume_ml": 1000, "ingredients": ["포도당", "염화나트륨"], "route": "정맥", "imported": false, "maker": "가상제약 주식회사 (대표 김가상)", "maker_address": "가상시 예시구 샘플로 1", "origin": "대한민국 가상시", "method": "원료 칭량 → 조제 → 여과 → 충전·밀봉 → 고압증기멸균"},
+    "VITAMIN2": {"name": "가상 비타민 근육주사 2mL (수입)", "aliases": ["비타민"], "volume_ml": 2, "ingredients": ["가상비타민"], "route": "근육", "imported": true, "maker": "Example Pharma Ltd. (대표 J. Sample)", "maker_address": "1 Example Street, Sampleland", "origin": "Sampleland", "method": "조제 → 무균여과 → 무균충전"}
+  },
+  "lots": {
+    "SA-1201": {"product": "SALINE500", "made_on": "2026-12-01", "sample": "20백", "sampled_by": "홍시료", "sampled_on": "2026-12-02", "files": ["sample", "coa", "batch_record", "sampling_record"]},
+    "SA-1208": {"product": "SALINE500", "made_on": "2026-12-08", "sample": "20백", "sampled_by": "홍시료", "sampled_on": "2026-12-09", "files": ["sample", "batch_record"]},
+    "GL-1205": {"product": "GLUCOSE1000", "made_on": "2026-12-05", "sample": "20백", "sampled_by": "이검체", "sampled_on": "2026-12-06", "files": ["sample", "coa", "batch_record", "sampling_record"]},
+    "VI-1103": {"product": "VITAMIN2", "made_on": "2026-11-03", "sample": "100앰플", "sampled_by": "이검체", "sampled_on": "2026-12-03", "files": ["sample", "coa", "sampling_record"]}
+  }
+}

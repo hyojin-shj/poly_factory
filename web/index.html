@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>폴리 팩토리 · 수액공장 도우미</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<header>
+  <h1>💧 폴리 팩토리 <small>수액공장 도우미</small></h1>
+  <nav role="tablist"><button id="tab-live" role="tab" aria-selected="true" aria-controls="live">🏭 현장 보기</button><button id="tab-form" role="tab" aria-selected="false" aria-controls="form">🧪 검사 맡기기</button></nav>
+</header>
+<main>
+  <section id="live" role="tabpanel" aria-labelledby="tab-live">
+    <div class="stage">
+      <div id="scene"><p id="loading">공장을 짓고 있어요…</p></div>
+      <div class="tools"><button id="safety" aria-pressed="false">👀 안전 보기</button><button id="play">⏸ 멈추기</button></div>
+      <p class="note">시연용 가상 현장이에요. 실제 카메라나 센서와 연결되어 있지 않아요.</p>
+    </div>
+    <aside>
+      <div id="risk" class="risk ok" role="status">현장을 살펴보는 중…</div>
+      <div id="card" class="card"></div>
+      <div class="row"><button id="to-form" class="main">🧪 지금 로트 검사 맡기기</button><button id="break">멸균기 이상 만들어 보기</button></div>
+      <h2>설비 값</h2><ul id="equipment"></ul>
+      <h2>안전 알림</h2><ul id="log"><li>아직 없어요</li></ul>
+    </aside>
+  </section>
+  <section id="form" role="tabpanel" aria-labelledby="tab-form" hidden>
+    <div class="left">
+      <form id="say" class="card"><label for="text"><b>어떤 검사를 맡길까요?</b> 편하게 말해 주세요.</label>
+        <textarea id="text" rows="2" maxlength="1000" required placeholder="예: SA-1201 무균이랑 엔도톡신 검사 맡겨줘. 성적서 2부"></textarea>
+        <div class="row"><button class="main">의뢰서 써 주기</button><button type="button" data-say="SA-1201 필요한 검사 전부 맡겨줘. 성적서 2부">전부 맡기기</button><button type="button" data-say="VI-1103 수입검사 맡길게요">수입 주사제</button><button type="button" data-say="SA-1201 무균시험만 해줘">무균만</button></div>
+        <p id="answer" role="status"></p>
+        <div class="row fields"><label>로트 <select id="lot"></select></label><label>목적 <select id="purpose"></select></label><label>성적서 <input id="copies" type="number" min="1" max="20" value="1"> 부</label></div>
+      </form>
+    </div>
+    <div id="result" hidden>
+      <div class="left">
+        <div id="status" role="status"></div>
+        <div class="card"><h2>필요한 검사 <button id="all">모두 넣기</button></h2><ul id="tests"></ul></div>
+        <div class="card"><h2>챙길 자료</h2><ul id="files"></ul></div>
+      </div>
+      <div class="right"><button id="print" class="main">🖨 인쇄 / PDF 저장</button><article id="paper"></article></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+[
+ {"text": "SA-1201 무균이랑 엔도톡신 검사 맡겨줘. 성적서 2부", "lot": "SA-1201", "tests": ["sterility", "endotoxin"], "copies": 2},
+ {"text": "GL-1205 필요한 검사 전부 의뢰해줘", "lot": "GL-1205", "tests": [], "copies": 1},
+ {"text": "비타민 주사 VI-1103 수입검사 맡길게요", "lot": "VI-1103", "tests": [], "copies": 1, "purpose": "수입검사"},
+ {"text": "sa-1208 이물하고 미립자만 봐주세요", "lot": "SA-1208", "tests": ["foreign", "particle"], "copies": 1},
+ {"text": "식염수 검사 맡겨야 하는데", "lot": null, "tests": [], "copies": 1},
+ {"text": "SA-9999 무균시험 부탁", "lot": null, "tests": ["sterility"], "copies": 1},
+ {"text": "GL-1205 함량시험 성적서 3부 주세요", "lot": "GL-1205", "tests": ["assay"], "copies": 3},
+ {"text": "SA-1201 내독소 검사요", "lot": "SA-1201", "tests": ["endotoxin"], "copies": 1},
+ {"text": "SA-1201 무균 빼고 나머지 다 맡겨줘", "lot": "SA-1201", "tests": ["endotoxin", "foreign", "particle", "volume", "assay"], "copies": 1},
+ {"text": "GL-1205 세균 있는지 보는 검사 맡겨줘", "lot": "GL-1205", "tests": ["sterility"], "copies": 1},
+ {"text": "SA-1208 먼지 같은 작은 알갱이 세는 검사랑 무균시험", "lot": "SA-1208", "tests": ["particle", "sterility"], "copies": 1},
+ {"text": "SA-1201 실용량시험, 성적서는 두 부 필요해요", "lot": "SA-1201", "tests": ["volume"], "copies": 2}
+]

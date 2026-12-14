@@ -1,0 +1,7 @@
+{
+  "kp_injection": {"name": "대한민국약전 제제총칙 「주사제」", "url": "https://nedrug.mfds.go.kr/pbp/CCEKP12/selectList", "checked": "2026-12-14 전자약전 본문에서 확인"},
+  "kp_particle": {"name": "대한민국약전 일반시험법 「주사제의 불용성미립자시험법」 제1법", "url": "https://www.pharmq.or.kr/online/data/kpf/KPforum16-1_forweb.pdf", "checked": "약전포럼 16권 1호 수록본에서 확인. 현행 고시와 대조 필요", "verify": true},
+  "form1": {"name": "식품의약품안전처 및 그 소속기관 시험ㆍ검사의뢰 규칙 제4조 · 별지 제1호서식", "url": "https://www.law.go.kr/법령/식품의약품안전처및그소속기관시험ㆍ검사의뢰규칙", "checked": "2026-12-14 서식 파일(2015.1.16. 개정)에서 확인"},
+  "gmp": {"name": "의약품 등의 안전에 관한 규칙 별표 1 「의약품 제조 및 품질관리기준」", "url": "https://law.go.kr/flDownload.do?gubun=&flSeq=117690949&bylClsCd=110201", "checked": "2021.9.10. 개정본에서 확인. 현행본과 대조 필요", "verify": true},
+  "license": {"name": "품목별로 허가받은 기준 및 시험방법", "url": "", "checked": "품목마다 다르므로 회사 허가 문서를 봐야 함", "verify": true}
+}
