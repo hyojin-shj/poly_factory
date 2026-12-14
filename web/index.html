@@ -23,7 +23,7 @@
   <button id="open-form" class="main">검사 의뢰하기</button>
 </header>
 <main>
-  <section class="panel eq"><h2>설비 값 <small>최근 1분</small></h2><ul id="equipment"></ul></section>
+  <section class="panel eq"><h2>포도당 원료 <small>30% 이하면 알림</small></h2><ul id="silos"></ul><h2>설비 값 <small>최근 1분</small></h2><ul id="equipment"></ul></section>
   <div class="hole">
     <div class="tools" role="toolbar" aria-label="현장 보기">
       <button id="safety" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="icons.svg#scan-eye"/></svg>안전 보기</button>
@@ -32,18 +32,19 @@
     </div>
   </div>
   <section class="panel side">
+    <div id="supply" role="status" hidden></div>
     <div id="risk" class="risk ok" role="status">현장을 살펴보는 중</div>
     <ul id="people"></ul>
     <div id="card"></div>
-    <div class="row"><button id="to-form" class="main">이 로트 검사 의뢰</button><button id="break">멸균기 이상 재현</button></div>
-    <h2>안전 기록</h2><ul id="log"><li>아직 없음</li></ul>
+    <div class="row"><button id="to-form" class="main">이 로트 검사 의뢰</button></div>
+    <h2>기록</h2><ul id="log"><li>아직 없음</li></ul>
   </section>
   <div class="low">
-    <section class="panel line"><h2>공정 흐름 <small>SA-1208 제조 중</small></h2><ol id="flow"></ol></section>
+    <section class="panel line"><h2>공정 흐름</h2><p id="flow1-name"></p><ol id="flow" class="flow"></ol><p id="flow2-name"></p><ol id="flow2" class="flow"></ol></section>
     <section class="panel wait"><h2>검사 맡길 로트</h2><div class="scroll"><table><tbody id="lots"></tbody></table></div></section>
   </div>
 </main>
-<p class="note">시연용 가상 공장입니다. 실제 카메라나 센서와 연결되어 있지 않습니다.</p>
+<p class="note">시연용 가상 공장입니다. 실제 카메라나 센서와 연결되어 있지 않습니다. <button id="low">원료 부족 재현</button><button id="break">멸균기 이상 재현</button></p>
 <dialog id="form" aria-label="검사 의뢰">
   <div class="bar"><h2>검사 의뢰</h2><button id="close-form" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="icons.svg#x"/></svg></button></div>
   <form id="say">
@@ -62,6 +63,14 @@
     </div>
     <div class="right"><article id="paper"></article><button id="print"><svg class="ic" aria-hidden="true"><use href="icons.svg#printer"/></svg>인쇄 또는 PDF 저장</button></div>
   </div>
+</dialog>
+<dialog id="swap" aria-labelledby="swap-title">
+  <div class="bar"><h2 id="swap-title">대체 원료 고르기</h2><button id="close-swap" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="icons.svg#x"/></svg></button></div>
+  <p id="swap-why"></p>
+  <div class="scroll"><table id="swap-list"></table></div>
+  <div id="swap-more" hidden><section><h3>배합비 <small>1,000L 한 배치</small></h3><table id="recipe"></table></section><section><h3>거쳐야 할 시험</h3><ol id="checks"></ol></section></div>
+  <p id="swap-error" class="badtext" role="alert"></p>
+  <div class="row end"><button id="swap-stop" hidden>2라인 멈추기</button><button id="swap-go" class="main" hidden></button></div>
 </dialog>
 <script type="module" src="app.js"></script>
 </body>

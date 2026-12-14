@@ -1,0 +1,18 @@
+{
+  "note": "공급사, 원료, 시험값, 재고는 모두 지어낸 예시다. 배합량은 여기 적지 않고 app/materials.py 가 계산한다.",
+  "alert_percent": 30,
+  "silo_kg": 2000,
+  "batch_l": 1000,
+  "glucose_g_per_l": 50,
+  "nacl_g_per_l": 9,
+  "assay_limit": [95, 105],
+  "ph_limit": [3.2, 6.5],
+  "now": "A",
+  "lot": "GL-1215",
+  "materials": {
+    "A": {"name": "함수포도당 A사", "form": "함수 (물 포함)", "assay": 99.6, "water": 9.1, "stock_kg": 600, "approved": true, "tests": {"확인시험": true, "함량": true, "수분": true, "엔도톡신": true}},
+    "B": {"name": "함수포도당 B사", "form": "함수 (물 포함)", "assay": 99.5, "water": 9.3, "stock_kg": 480, "approved": true, "tests": {"확인시험": true, "함량": true, "수분": true, "엔도톡신": true}},
+    "C": {"name": "무수포도당 C사", "form": "무수 (물 없음)", "assay": 99.7, "water": 0.2, "stock_kg": 1300, "approved": true, "tests": {"확인시험": true, "함량": true, "수분": true, "엔도톡신": true}},
+    "D": {"name": "함수포도당 D사", "form": "함수 (물 포함)", "assay": 99.4, "water": 9.2, "stock_kg": 1700, "approved": true, "tests": {"확인시험": true, "함량": true, "수분": true, "엔도톡신": false}}
+  }
+}

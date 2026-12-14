@@ -10,6 +10,8 @@
     "SA-1201": {"product": "SALINE500", "made_on": "2026-12-01", "sample": "20백", "sampled_by": "홍시료", "sampled_on": "2026-12-02", "files": ["sample", "coa", "batch_record", "sampling_record"]},
     "SA-1208": {"product": "SALINE500", "made_on": "2026-12-08", "sample": "20백", "sampled_by": "홍시료", "sampled_on": "2026-12-09", "files": ["sample", "batch_record"]},
     "GL-1205": {"product": "GLUCOSE1000", "made_on": "2026-12-05", "sample": "20백", "sampled_by": "이검체", "sampled_on": "2026-12-06", "files": ["sample", "coa", "batch_record", "sampling_record"]},
+    "GL-1214": {"product": "GLUCOSE1000", "made_on": "2026-12-14", "sample": "20백", "sampled_by": "이검체", "sampled_on": "2026-12-14", "files": ["sample", "batch_record"]},
+    "GL-1215": {"product": "GLUCOSE1000", "made_on": "2026-12-15", "sample": "20백", "sampled_by": "이검체", "sampled_on": "2026-12-15", "files": ["sample", "batch_record"], "hold": "2라인이 아직 가동되지 않았습니다"},
     "VI-1103": {"product": "VITAMIN2", "made_on": "2026-11-03", "sample": "100앰플", "sampled_by": "이검체", "sampled_on": "2026-12-03", "files": ["sample", "coa", "sampling_record"]}
   }
 }

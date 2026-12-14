@@ -66,6 +66,8 @@ def build_request(lot_id: str, tests: list[str] | None = None, purpose: str = "�
     single = len(product["ingredients"]) == 1
     todo = [f"{TESTS[k]}이 빠졌습니다" for k in required if k not in chosen]
     todo += [f"{f['name']}를 준비해 주세요" for f in files if f["legal"] and not f["ready"]]
+    if lot.get("hold"):
+        todo.insert(0, lot["hold"])
     if product["imported"] and purpose == "품질검사":
         todo.append("수입 제품입니다. 의뢰목적이 수입검사인지 확인해 주세요")
     tips = [f"{f['name']}도 있으면 좋습니다" for f in files if not f["legal"] and not f["ready"]]
@@ -78,7 +80,7 @@ def build_request(lot_id: str, tests: list[str] | None = None, purpose: str = "�
             "의뢰인 성명": COMPANY["name"], "의뢰인 생년월일": "", "의뢰인 주소": f"{COMPANY['address']} (전화번호: {COMPANY['phone']})",
             "제조자 성명": product["maker"], "제조자 주소": product["maker_address"], "제조지 또는 산지": product["origin"],
             "시험ㆍ검사 대상물명": f"{product['name']} (제조번호 {lot_id})", "시험ㆍ검사 항목": ", ".join(TESTS[k] for k in chosen), "의뢰목적": purpose,
-            "제조법 및 참고사항": f"{product['method']}\n성분: {', '.join(product['ingredients'])} / 제조일: {lot['made_on']}\n시료: {lot['sample']}, {lot['sampled_on']} {lot['sampled_by']} 채취",
+            "제조법 및 참고사항": f"{product['method']}\n성분: {', '.join(product['ingredients'])} / 제조일: {lot['made_on']}\n시료: {lot['sample']}, {lot['sampled_on']} {lot['sampled_by']} 채취" + (f"\n{lot['note']}" if lot.get("note") else ""),
             "성적서 부수": str(copies),
         },
         "form_kind": "단일제제" if single else "2개 성분 이상 제제", "form_law": LAWS["form1"],

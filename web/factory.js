@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { EQUIPMENT, DECO, ZONES, ACTORS, VIEWS } from "./plant.js";
+import { EQUIPMENT, DECO, SILOS, LINES, ZONES, ACTORS, VIEWS } from "./plant.js";
 import { findRisks, LOOK_AHEAD } from "./safety.js";
 
 const BIG = 1.25;   // 설비를 조금 크게 그려 귀엽고 잘 보이게
@@ -27,13 +27,13 @@ export async function createFactory(box, { onSelect, onRisks }) {
   scene.add(new THREE.HemisphereLight("#ffffff", "#3a3d42", 1.9));
   const sun = new THREE.DirectionalLight("#fff1dc", 3);
   sun.position.set(-8, 16, 9); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
+  Object.assign(sun.shadow.camera, { left: -18, right: 16, top: 18, bottom: -14 });
   scene.add(sun);
   const tile = (w, d, color, x, z, y) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.3, d), new THREE.MeshLambertMaterial({ color }));
     m.position.set(x, y - 0.15, z); m.receiveShadow = true; scene.add(m); return m;
   };
-  const floors = [tile(21.4, 13.6, "#464b52", 0, 0, 0), tile(20.4, 4.4, "#6b727b", 0, -4.1, 0.02), tile(20.4, 3.4, "#5b6169", 0, 4.6, 0.02)];
+  const floors = [tile(24.6, 18, "#464b52", -1.6, -2.2, 0), tile(23.6, 4.4, "#6b727b", -1.6, -4.1, 0.02), tile(23.6, 4.2, "#6b727b", -1.6, -8.7, 0.02), tile(20.4, 3.4, "#5b6169", 0, 4.6, 0.02)];
   const grid = new THREE.GridHelper(120, 60, "#24272b", "#1b1d20"); grid.position.y = -0.31; scene.add(grid);
   const pastel = floors.map((f) => f.material.color.clone());
   for (const z of ZONES) {
@@ -56,6 +56,31 @@ export async function createFactory(box, { onSelect, onRisks }) {
     g.userData.size = new THREE.Vector3().subVectors(size.max, size.min).multiplyScalar(k);
     g.userData.clips = gltf.animations;
     return g;
+  }
+  // 원료 사일로: 투명한 통 안에 남은 양이 그대로 보인다
+  const TALL = 3;
+  const silos = SILOS.map((s) => {
+    const g = new THREE.Group(); g.position.set(s.at[0], 0.02, s.at[1]); scene.add(g);
+    const part = (geo, mat, y) => { const m = new THREE.Mesh(geo, mat); m.position.y = y; g.add(m); return m; };
+    const steel = new THREE.MeshLambertMaterial({ color: "#c9ced4" });
+    part(new THREE.CylinderGeometry(0.92, 0.3, 0.7, 24), steel, 0.75).castShadow = true;
+    part(new THREE.CylinderGeometry(0.2, 0.92, 0.35, 24), steel, 1.1 + TALL + 0.17).castShadow = true;
+    const fill = part(new THREE.CylinderGeometry(0.82, 0.82, 1, 24), new THREE.MeshLambertMaterial({ color: s.color, emissive: s.color, emissiveIntensity: 0.25 }), 1.1);
+    part(new THREE.CylinderGeometry(0.92, 0.92, TALL, 24, 1, true), new THREE.MeshLambertMaterial({ color: "#dfe8f2", transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }), 1.1 + TALL / 2);
+    part(new THREE.TorusGeometry(0.94, 0.03, 8, 32), new THREE.MeshBasicMaterial({ color: "#ffffff" }), 1.1 + TALL * 0.3).rotation.x = Math.PI / 2;   // 30% 선
+    const d = document.createElement("div"), o = new CSS2DObject(d); d.className = "name"; o.position.set(0, TALL + 1.9, 0); g.add(o);
+    return { fill, label: d, color: s.color };
+  });
+  const flow = { line2: "off", empty: false };
+  function supply(v) {
+    if (!v) return;
+    flow.line2 = v.line2; flow.empty = v.level <= 0;
+    [v.level, v.name2 ? v.level2 : 0].forEach((p, i) => {
+      const s = silos[i], h = Math.max(0.001, TALL * p / 100), low = i === 0 && v.low;
+      s.fill.visible = p > 0; s.fill.scale.y = h; s.fill.position.y = 1.1 + h / 2;
+      s.fill.material.color.set(low ? "#ff6b5e" : s.color); s.fill.material.emissive.set(low ? "#ff6b5e" : s.color);
+      s.label.className = `name${low ? " bad" : ""}`; s.label.textContent = i && !v.name2 ? "사일로 2 비어 있음" : `사일로 ${i + 1} · ${p.toFixed(0)}%`;
+    });
   }
   const names = {}, machines = [];
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;   // 장식 움직임만 끈다
@@ -85,22 +110,29 @@ export async function createFactory(box, { onSelect, onRisks }) {
   ]);
 
   // 바닥을 따라 흐르는 물방울(충전 전)과 수액백(충전 후)
-  const LINE = { z: -2.95, x1: -8.4, fill: 2.2, x2: 8.6 }, GOODS = 18;
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(LINE.x2 - LINE.x1, 0.05, 0.34), new THREE.MeshLambertMaterial({ color: "#1a1c1f" }));
-  rail.position.set((LINE.x1 + LINE.x2) / 2, 0.05, LINE.z); scene.add(rail);
+  const GOODS = 18;
+  for (const l of LINES) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(l.x2 - l.x1, 0.05, 0.34), new THREE.MeshLambertMaterial({ color: "#1a1c1f" }));
+    rail.position.set((l.x1 + l.x2) / 2, 0.05, l.z); scene.add(rail);
+  }
   const drop = new THREE.SphereGeometry(0.13, 12, 8), bag = new THREE.BoxGeometry(0.3, 0.16, 0.22);
   const water = new THREE.MeshLambertMaterial({ color: "#6fd3ff", emissive: "#1a6b94" }), pack = new THREE.MeshLambertMaterial({ color: "#eaf7ff", emissive: "#3a5563" });
-  const goods = Array.from({ length: GOODS }, (_, i) => { const m = new THREE.Mesh(drop, water); m.userData.at = i / GOODS; scene.add(m); return m; });
+  const alt = new THREE.MeshLambertMaterial({ color: SILOS[1].color, emissive: "#1f6f60" });   // 2라인은 대체 원료 색으로 흐른다
+  const goods = LINES.map(() => Array.from({ length: GOODS }, (_, i) => { const m = new THREE.Mesh(drop, water); m.userData.at = i / GOODS; scene.add(m); return m; }));
   const puffs = Array.from({ length: 7 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), new THREE.MeshLambertMaterial({ color: "#ffffff", transparent: true, depthWrite: false })); m.userData.at = i / 7; scene.add(m); return m; });
   let clock = 0;
   function animate(dt) {
     clock += dt;
-    const stuck = machines.some((m) => m.bad);   // 설비가 이상하면 라인이 선다
-    for (const m of goods) {
-      if (!stuck) m.userData.at = (m.userData.at + dt * 0.045) % 1;
-      const x = LINE.x1 + m.userData.at * (LINE.x2 - LINE.x1), filled = x > LINE.fill;
-      m.geometry = filled ? bag : drop; m.material = filled ? pack : water; m.position.set(x, 0.18, LINE.z);
-    }
+    const stuck = machines.some((m) => m.bad);   // 설비가 이상하면 1라인이 선다
+    LINES.forEach((l, n) => {
+      const stop = n ? flow.line2 === "off" : stuck || flow.empty, end = n && flow.line2 !== "on" ? l.mix : l.x2;   // 시료 검사 전에는 조제 탱크까지만 간다
+      for (const m of goods[n]) {
+        m.visible = !(n && stop);
+        if (!stop) m.userData.at = (m.userData.at + dt * 0.04 * (l.x2 - l.x1) / (end - l.x1)) % 1;
+        const x = l.x1 + m.userData.at * (end - l.x1), filled = x > l.fill;
+        m.geometry = filled ? bag : drop; m.material = filled ? pack : n ? alt : water; m.position.set(x, 0.18, l.z);
+      }
+    });
     const st = machines.find((m) => m.id === "steril").g;
     for (const p of puffs) {
       const t = (clock * 0.35 + p.userData.at) % 1;
@@ -190,7 +222,7 @@ export async function createFactory(box, { onSelect, onRisks }) {
   }
   function look(id) {
     view = id;
-    const v = VIEWS[id], far = (v.far || Math.max(19, 38 / free)) * grow;   // 칸이 좁아도 공장 전체가 보이게
+    const v = VIEWS[id], far = (v.far || Math.max(28, 45 / free)) * grow;   // 칸이 좁아도 공장 전체가 보이게
     scene.fog.near = far * 1.5; scene.fog.far = far * 2.8;
     controls.target.set(v.at[0], 0, v.at[1]);
     camera.position.set(v.at[0], far * 0.7, v.at[1] + far * 0.72);
@@ -205,7 +237,7 @@ export async function createFactory(box, { onSelect, onRisks }) {
     controls.update(); renderer.render(scene, camera); labels.render(scene, camera);
   });
   return {
-    setSafety, step, actors, look,
+    setSafety, step, actors, look, supply,
     setPlaying: (on) => { playing = on; }, isPlaying: () => playing,
     mark: (id, bad, selected) => { const m = machines.find((x) => x.id === id); if (m) m.bad = bad; if (names[id]) names[id].className = `name${bad ? " bad" : ""}${selected ? " on" : ""}`; },
   };

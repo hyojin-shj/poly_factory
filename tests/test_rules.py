@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest import mock
 
-from app import extract
+from app import extract, materials
 from app.extract import by_words, check
 from app.rules import LOTS, build_request
 
@@ -41,6 +41,51 @@ class Rules(unittest.TestCase):
     def test_every_lot_builds(self):
         for lot in LOTS:
             self.assertTrue(build_request(lot)["form"]["시험ㆍ검사 항목"])
+
+
+class SecondLine(unittest.TestCase):
+    def setUp(self):
+        materials.choose(None)
+        self.addCleanup(materials.choose, None)
+
+    def test_charge_matches_hand_calculation(self):
+        # 50kg ÷ (0.996 × 0.909) = 55.23, 50kg ÷ (0.997 × 0.998) = 50.25
+        self.assertEqual([materials.row(k)["charge_kg"] for k in "AC"], [55.23, 50.25])
+
+    def test_same_weight_of_anhydrous_is_out_of_limit(self):
+        m = materials.row("C")
+        self.assertEqual((m["if_unchanged"], m["unchanged_ok"]), (109.9, False))
+        self.assertTrue(materials.row("B")["unchanged_ok"])
+
+    def test_current_and_untested_materials_are_refused(self):
+        for bad in ("A", "D", "Z"):
+            with self.assertRaises(ValueError):
+                materials.choose(bad)
+        self.assertIsNone(materials.line2["material"])
+
+    def test_filling_waits_for_the_sample(self):
+        with self.assertRaises(ValueError):
+            materials.sample(100, 4.5)   # 2라인이 꺼져 있다
+        self.assertFalse(build_request("GL-1215")["ready"])
+        materials.choose("C")
+        self.assertIn("공정 검사", build_request("GL-1215")["todo"][0])
+        self.assertFalse(materials.sample(109.9, 4.5)["line2"]["sample"]["ok"])
+        self.assertFalse(build_request("GL-1215")["ready"])
+        self.assertTrue(materials.sample(105, 3.2)["line2"]["sample"]["ok"])
+        r = build_request("GL-1215")
+        self.assertTrue(r["ready"])
+        self.assertIn("무수포도당 C사 (1,000L에 50.25kg, 기존 55.23kg)", r["form"]["제조법 및 참고사항"])
+
+    def test_bad_sample_values_are_refused(self):
+        materials.choose("B")
+        for v in (float("nan"), float("inf"), "100", None, True):
+            with self.assertRaises(ValueError):
+                materials.sample(v, 4.5)
+
+    def test_material_cannot_change_while_running(self):
+        materials.choose("B")
+        with self.assertRaises(ValueError):
+            materials.choose("C")
 
 
 class Reading(unittest.TestCase):

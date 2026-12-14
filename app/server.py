@@ -7,7 +7,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from app import rules
+from app import materials, rules
 from app.extract import read, stats
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -16,7 +16,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 def lot_row(lot_id: str) -> dict:
     product = rules.PRODUCTS[rules.LOTS[lot_id]["product"]]
     r = rules.build_request(lot_id, purpose="수입검사" if product["imported"] else "품질검사")
-    return {"id": lot_id, "product": product["name"], "purpose": r["purpose"], "tests": sum(t["required"] for t in r["tests"]), "todo": r["todo"]}
+    return {"id": lot_id, "product": product["name"], "made_on": rules.LOTS[lot_id]["made_on"], "purpose": r["purpose"], "tests": sum(t["required"] for t in r["tests"]), "todo": r["todo"]}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -31,6 +31,8 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self) -> None:
         if self.path == "/api/lots":
             return self._json(200, {"lots": [lot_row(k) for k in rules.LOTS], "purposes": rules.PURPOSES, "stats": stats})
+        if self.path == "/api/supply":
+            return self._json(200, materials.state())
         super().do_GET()
 
     def do_POST(self) -> None:
@@ -50,6 +52,10 @@ class Handler(SimpleHTTPRequestHandler):
                 return self._json(200, {"read": got, "request": result, "stats": stats})
             if self.path == "/api/build":
                 return self._json(200, {"request": rules.build_request(body["lot"], body.get("tests"), body.get("purpose", "품질검사"), body.get("copies", 1))})
+            if self.path == "/api/line2":
+                return self._json(200, materials.choose(body["material"]))
+            if self.path == "/api/line2/sample":
+                return self._json(200, materials.sample(body["assay"], body["ph"]))
             return self._json(404, {"error": "없는 주소예요"})
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             self._json(400, {"error": str(exc)})
