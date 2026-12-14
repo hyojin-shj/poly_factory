@@ -8,7 +8,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from app import rules
-from app.extract import read
+from app.extract import read, stats
 
 WEB = Path(__file__).resolve().parent.parent / "web"
 
@@ -30,7 +30,7 @@ class Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self) -> None:
         if self.path == "/api/lots":
-            return self._json(200, {"lots": [lot_row(k) for k in rules.LOTS], "purposes": rules.PURPOSES})
+            return self._json(200, {"lots": [lot_row(k) for k in rules.LOTS], "purposes": rules.PURPOSES, "stats": stats})
         super().do_GET()
 
     def do_POST(self) -> None:
@@ -45,7 +45,9 @@ class Handler(SimpleHTTPRequestHandler):
                     raise ValueError("1~1000자로 적어 주세요")
                 got = read(text)
                 result = rules.build_request(got["lot"], got["tests"], got["purpose"], got["copies"]) if got["lot"] else None
-                return self._json(200, {"read": got, "request": result})
+                got["trace"].append({"step": "규정 판정", "state": "done", "note": f"필요한 검사 {sum(t['required'] for t in result['tests'])}개"} if result else {"step": "규정 판정", "state": "skip", "note": "로트를 기다림"})
+                got["trace"].append({"step": "의뢰서", "state": "ask" if result["todo"] or got["ask"] else "done", "note": f"챙길 것 {len(result['todo'])}개" if result["todo"] else "사람 확인 필요" if got["ask"] else "준비 끝"} if result else {"step": "의뢰서", "state": "skip", "note": "로트를 기다림"})
+                return self._json(200, {"read": got, "request": result, "stats": stats})
             if self.path == "/api/build":
                 return self._json(200, {"request": rules.build_request(body["lot"], body.get("tests"), body.get("purpose", "품질검사"), body.get("copies", 1))})
             return self._json(404, {"error": "없는 주소예요"})

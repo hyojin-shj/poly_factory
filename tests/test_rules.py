@@ -1,5 +1,8 @@
+import os
 import unittest
+from unittest import mock
 
+from app import extract
 from app.extract import by_words, check
 from app.rules import LOTS, build_request
 
@@ -49,6 +52,31 @@ class Reading(unittest.TestCase):
 
     def test_product_and_lot_mismatch_is_asked(self):
         self.assertTrue(check(by_words("포도당 SA-1201 검사"), "포도당 SA-1201 검사")["ask"])
+
+    def test_please_is_not_copies(self):
+        self.assertIsNone(by_words("SA-1208 부탁드려요")["copies"])
+
+    def test_rules_never_finish_a_sentence_wrongly(self):
+        from tests.eval_reading import run
+        with mock.patch("builtins.print"), mock.patch.dict(os.environ, {"USE_AI": "0"}):
+            self.assertEqual(run("sentences.json") + run("sentences_new.json"), [])
+
+    def test_ai_only_for_unknown_words_and_once(self):
+        answer = {"lot": "SA-1201", "tests": ["endotoxin"], "purpose": None, "copies": None, "tokens": [10, 5]}
+        extract._seen.clear()
+        with mock.patch.dict(os.environ, {"USE_AI": "1"}), mock.patch.object(extract, "by_ai", return_value=answer) as ai:
+            extract.read("SA-1201 무균시험 해줘")
+            self.assertEqual(ai.call_count, 0)
+            for _ in range(2):
+                got = extract.read("SA-1201 무균 빼고 엔도톡신")
+            self.assertEqual((ai.call_count, got["by"]), (1, "AI"))
+
+    def test_unread_words_are_told_when_ai_fails(self):
+        extract._seen.clear()
+        with mock.patch.dict(os.environ, {"USE_AI": "1"}), mock.patch.object(extract, "by_ai", side_effect=RuntimeError), mock.patch("builtins.print"):
+            got = extract.read("SA-1201 무균 빼고 전부")
+        self.assertIn("빼고", got["ask"][0])
+        self.assertEqual(got["tests"], [])   # 빈 목록은 필요한 검사 전부라는 뜻
 
 
 if __name__ == "__main__":

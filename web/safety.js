@@ -17,13 +17,13 @@ export function findRisks(people, robots, zones) {
   for (const p of people) {
     for (const r of robots) {
       const now = Math.hypot(p.x - r.x, p.z - r.z), next = closest(p, r);
-      if (now < NEAR) risks.push({ key: `near:${p.id}:${r.id}`, level: "danger", who: [p.id, r.id], text: `${p.name}과 ${r.name}이 너무 가까워요` });
-      else if (next.distance < NEAR) risks.push({ key: `soon:${p.id}:${r.id}`, level: "warn", who: [p.id, r.id], text: `${p.name}과 ${r.name}이 곧 부딪힐 수 있어요` });
+      if (now < NEAR) risks.push({ key: `near:${p.id}:${r.id}`, level: "danger", who: [p.id, r.id], text: `${p.name}과 ${r.name}이 너무 가깝습니다` });
+      else if (next.distance < NEAR) risks.push({ key: `soon:${p.id}:${r.id}`, level: "warn", who: [p.id, r.id], text: `${p.name}과 ${r.name}이 곧 부딪힐 수 있습니다` });
     }
     for (const z of zones) {
       if (!inside(p, z)) continue;
-      if (z.rule === "suit" && !p.suit) risks.push({ key: `suit:${p.id}`, level: "danger", who: [p.id], text: `${p.name}이 무균복 없이 ${z.name}에 들어갔어요` });
-      if (z.rule === "hot") risks.push({ key: `hot:${p.id}`, level: "warn", who: [p.id], text: `${p.name}이 ${z.name}에 있어요. 화상 조심!` });
+      if (z.rule === "suit" && !p.suit) risks.push({ key: `suit:${p.id}`, level: "danger", who: [p.id], text: `${p.name}이 무균복 없이 ${z.name}에 들어갔습니다` });
+      if (z.rule === "hot") risks.push({ key: `hot:${p.id}`, level: "warn", who: [p.id], text: `${p.name}이 ${z.name}에 있습니다. 화상 주의` });
     }
   }
   return risks;

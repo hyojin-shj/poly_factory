@@ -64,11 +64,11 @@ def build_request(lot_id: str, tests: list[str] | None = None, purpose: str = "�
     chosen = [k for k in TESTS if k in (tests or required)]
     files = files_for(product, lot)
     single = len(product["ingredients"]) == 1
-    todo = [f"{TESTS[k]}이 빠졌어요" for k in required if k not in chosen]
+    todo = [f"{TESTS[k]}이 빠졌습니다" for k in required if k not in chosen]
     todo += [f"{f['name']}를 준비해 주세요" for f in files if f["legal"] and not f["ready"]]
     if product["imported"] and purpose == "품질검사":
-        todo.append("수입 제품이에요. 의뢰목적이 수입검사인지 확인해 주세요")
-    tips = [f"{f['name']}도 챙겨 두면 좋아요" for f in files if not f["legal"] and not f["ready"]]
+        todo.append("수입 제품입니다. 의뢰목적이 수입검사인지 확인해 주세요")
+    tips = [f"{f['name']}도 있으면 좋습니다" for f in files if not f["legal"] and not f["ready"]]
     tips += [f"{t['name']}: {t['reason']}" for t in plan if not t["required"] and t["key"] in chosen]
     return {
         "lot": lot_id, "product": product["name"], "tests": [{**t, "chosen": t["key"] in chosen} for t in plan], "files": files,

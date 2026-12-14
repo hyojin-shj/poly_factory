@@ -1,0 +1,18 @@
+[
+ {"text": "SA-1208 부탁드려요", "lot": "SA-1208", "tests": [], "copies": 1},
+ {"text": "SA-1201 엔도톡신만 해주세요", "lot": "SA-1201", "tests": ["endotoxin"], "copies": 1},
+ {"text": "GL-1205 품질검사 의뢰합니다. 성적서 4부", "lot": "GL-1205", "tests": [], "copies": 4},
+ {"text": "포도당 수액 GL-1205 무균시험이랑 함량시험 해주세요", "lot": "GL-1205", "tests": ["sterility", "assay"], "copies": 1},
+ {"text": "VI-1103 수입검사, 성적서 2부 부탁합니다", "lot": "VI-1103", "tests": [], "copies": 2, "purpose": "수입검사"},
+ {"text": "SA-1201이랑 SA-1208 무균시험 맡겨줘", "lot": null, "tests": ["sterility"], "copies": 1},
+ {"text": "SA-1201 말고 SA-1208 무균 검사 맡겨줘", "lot": "SA-1208", "tests": ["sterility"], "copies": 1},
+ {"text": "GL-1205 이물 검사는 했으니까 미립자만 맡겨줘", "lot": "GL-1205", "tests": ["particle"], "copies": 1},
+ {"text": "SA-1208 열나게 하는 독소 있는지 확인 부탁", "lot": "SA-1208", "tests": ["endotoxin"], "copies": 1},
+ {"text": "SA-1201 양이 500mL 맞게 들었는지 봐줘", "lot": "SA-1201", "tests": ["volume"], "copies": 1},
+ {"text": "GL-1205 엔도톡신 제외하고 전부", "lot": "GL-1205", "tests": ["sterility", "foreign", "particle", "volume", "assay"], "copies": 1},
+ {"text": "식약처 검사명령 받은 SA-1208 검사 의뢰", "lot": "SA-1208", "tests": [], "copies": 1, "purpose": "검사명령검사"},
+ {"text": "SA-1201 무균시험 성적서 세 장 주세요", "lot": "SA-1201", "tests": ["sterility"], "copies": 3},
+ {"text": "SA-1208 불용성이물시험, 불용성미립자시험 의뢰", "lot": "SA-1208", "tests": ["foreign", "particle"], "copies": 1},
+ {"text": "생리식염 수액 검사해줘", "lot": null, "tests": [], "copies": 1},
+ {"text": "GL-1205 실용량 함량 모두 해줘", "lot": "GL-1205", "tests": ["volume", "assay"], "copies": 1}
+]

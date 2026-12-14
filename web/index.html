@@ -1,54 +1,67 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>폴리 팩토리 · 수액공장 도우미</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0d0f">
+<title>Poly Factory · 수액공장 관제</title>
+<meta name="description" content="수액공장 현장을 보고 시료 검사 의뢰서를 쓰는 관제 화면 (시연용 가상 공장)">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230c0d0f'/><path d='M16 6c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z' fill='white'/></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body>
+<section class="stage" aria-label="3D 현장"><div id="scene"><p id="loading">현장을 불러오는 중</p></div></section>
 <header>
-  <h1>💧 폴리 팩토리 <small>수액공장 통합 관제</small></h1>
-  <dl><div><dt>설비 정상</dt><dd id="k-eq">-</dd></div><div><dt>안전 알림</dt><dd id="k-risk"><b>0</b>건</dd></div><div><dt>검사 준비</dt><dd id="k-lot">-</dd></div></dl>
+  <h1>Poly Factory</h1>
+  <dl>
+    <div><dt>설비 정상</dt><dd id="k-eq">-</dd></div>
+    <div><dt>안전 알림</dt><dd id="k-risk"><b>0</b></dd></div>
+    <div><dt>검사 준비</dt><dd id="k-lot">-</dd></div>
+    <div><dt>AI 없이 읽은 문장</dt><dd id="k-ai">-</dd></div>
+  </dl>
   <time id="clock"></time>
-  <button id="open-form" class="main">🧪 검사 맡기기</button>
+  <button id="open-form" class="main">검사 의뢰하기</button>
 </header>
 <main>
-  <section class="panel eq"><h2>설비 값 <small>최근 1분 · 띠는 예시 정상 범위</small></h2><ul id="equipment"></ul></section>
-  <section class="stage" aria-label="3D 현장">
-    <div id="scene"><p id="loading">공장을 짓고 있어요…</p></div>
-    <div class="tools"><button id="safety" aria-pressed="false">👀 안전 보기</button><button id="play">⏸ 멈추기</button><span id="views"></span></div>
-    <p class="note">● 시연용 가상 현장 · 실제 카메라나 센서와 연결되어 있지 않아요</p>
-  </section>
+  <section class="panel eq"><h2>설비 값 <small>최근 1분</small></h2><ul id="equipment"></ul></section>
+  <div class="hole">
+    <div class="tools" role="toolbar" aria-label="현장 보기">
+      <button id="safety" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="icons.svg#scan-eye"/></svg>안전 보기</button>
+      <button id="play" aria-label="멈추기"></button>
+      <span id="views"></span>
+    </div>
+  </div>
   <section class="panel side">
-    <h2>지금 안전</h2><div id="risk" class="risk ok" role="status">현장을 살펴보는 중…</div>
+    <div id="risk" class="risk ok" role="status">현장을 살펴보는 중</div>
     <ul id="people"></ul>
-    <h2>고른 설비</h2><div id="card"></div>
-    <div class="row"><button id="to-form" class="main">🧪 지금 로트 검사</button><button id="break">멸균기 이상 만들어 보기</button></div>
-    <h2>안전 알림 기록</h2><ul id="log"><li>아직 없어요</li></ul>
+    <div id="card"></div>
+    <div class="row"><button id="to-form" class="main">이 로트 검사 의뢰</button><button id="break">멸균기 이상 재현</button></div>
+    <h2>안전 기록</h2><ul id="log"><li>아직 없음</li></ul>
   </section>
-  <div class="low"><section class="panel line"><h2>공정 흐름 <small>지금 로트 SA-1208</small></h2><ol id="flow"></ol></section>
-  <section class="panel wait"><h2>검사 맡길 로트</h2><div class="scroll"><table><tbody id="lots"></tbody></table></div></section></div>
+  <div class="low">
+    <section class="panel line"><h2>공정 흐름 <small>SA-1208 제조 중</small></h2><ol id="flow"></ol></section>
+    <section class="panel wait"><h2>검사 맡길 로트</h2><div class="scroll"><table><tbody id="lots"></tbody></table></div></section>
+  </div>
 </main>
-<dialog id="form" aria-label="검사 맡기기">
-  <div class="bar"><h2>🧪 검사 맡기기</h2><button id="close-form">닫기 ✕</button></div>
+<p class="note">시연용 가상 공장입니다. 실제 카메라나 센서와 연결되어 있지 않습니다.</p>
+<dialog id="form" aria-label="검사 의뢰">
+  <div class="bar"><h2>검사 의뢰</h2><button id="close-form" aria-label="닫기"><svg class="ic" aria-hidden="true"><use href="icons.svg#x"/></svg></button></div>
+  <form id="say">
+    <label for="text">어떤 검사를 맡길까요?</label>
+    <div class="entry"><textarea id="text" rows="1" maxlength="1000" required placeholder="SA-1201 무균이랑 엔도톡신 검사 맡겨줘. 성적서 2부"></textarea><button class="main">의뢰서 작성</button></div>
+    <div class="row says"><button type="button" data-say="SA-1201 필요한 검사 전부 맡겨줘. 성적서 2부">필요한 검사 전부</button><button type="button" data-say="VI-1103 수입검사 맡길게요">수입 주사제</button><button type="button" data-say="SA-1201 무균시험만 해줘">무균만</button><button type="button" data-say="SA-1201 무균 빼고 나머지 다 맡겨줘">무균 빼고 전부</button></div>
+  </form>
+  <ol id="pipe" aria-label="처리 과정" hidden></ol>
+  <p id="answer" role="status"></p>
+  <div id="result" hidden>
     <div class="left">
-      <form id="say" class="card"><label for="text"><b>어떤 검사를 맡길까요?</b> 편하게 말해 주세요.</label>
-        <textarea id="text" rows="2" maxlength="1000" required placeholder="예: SA-1201 무균이랑 엔도톡신 검사 맡겨줘. 성적서 2부"></textarea>
-        <div class="row"><button class="main">의뢰서 써 주기</button><button type="button" data-say="SA-1201 필요한 검사 전부 맡겨줘. 성적서 2부">전부 맡기기</button><button type="button" data-say="VI-1103 수입검사 맡길게요">수입 주사제</button><button type="button" data-say="SA-1201 무균시험만 해줘">무균만</button></div>
-        <p id="answer" role="status"></p>
-        <div class="row fields"><label>로트 <select id="lot"></select></label><label>목적 <select id="purpose"></select></label><label>성적서 <input id="copies" type="number" min="1" max="20" value="1"> 부</label></div>
-      </form>
+      <div class="row fields"><label>로트 <select id="lot"></select></label><label>목적 <select id="purpose"></select></label><label>성적서 <input id="copies" type="number" min="1" max="20" value="1"> 부</label></div>
+      <div id="status" role="status"></div>
+      <div><h2>필요한 검사 <button id="all">모두 넣기</button></h2><ul id="tests"></ul></div>
+      <div><h2>챙길 자료</h2><ul id="files"></ul></div>
     </div>
-    <div id="result" hidden>
-      <div class="left">
-        <div id="status" role="status"></div>
-        <div class="card"><h2>필요한 검사 <button id="all">모두 넣기</button></h2><ul id="tests"></ul></div>
-        <div class="card"><h2>챙길 자료</h2><ul id="files"></ul></div>
-      </div>
-      <div class="right"><button id="print" class="main">🖨 인쇄 / PDF 저장</button><article id="paper"></article></div>
-    </div>
+    <div class="right"><article id="paper"></article><button id="print"><svg class="ic" aria-hidden="true"><use href="icons.svg#printer"/></svg>인쇄 또는 PDF 저장</button></div>
+  </div>
 </dialog>
 <script type="module" src="app.js"></script>
 </body>
